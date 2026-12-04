@@ -12,15 +12,20 @@
  * information: "Portions copyright [year] [name of copyright owner]".
  *
  * Copyright 2014 ForgeRock AS.
+ * Portions copyright 2026 OSSTech Corporation
  */
 
 package org.forgerock.openam.rest.service;
 
+import org.restlet.Server;
+import org.restlet.engine.adapter.ServerCall;
 import org.restlet.ext.servlet.ServerServlet;
 
 import javax.servlet.ServletConfig;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.util.Collections;
 import java.util.Enumeration;
 import java.util.HashSet;
@@ -74,6 +79,16 @@ public class RestletServiceServlet extends ServerServlet {
             return defaultValue;
         }
         return value;
+    }
+
+    /**
+     * Overridden to read form encoded request entities from the request body instead of the servlet parameters.
+     *
+     * @see FormBodyServletCall
+     */
+    @Override
+    protected ServerCall createCall(Server server, HttpServletRequest request, HttpServletResponse response) {
+        return new FormBodyServletCall(server, request, response);
     }
 
     /**

@@ -12,6 +12,7 @@
  * information: "Portions copyright [year] [name of copyright owner]".
  *
  * Copyright 2014-2015 ForgeRock AS.
+ * Portions copyright 2026 OSSTech Corporation
  */
 
 package org.forgerock.openam.rest.service;
@@ -42,14 +43,15 @@ public abstract class RestStatusService extends StatusService {
     public Representation toRepresentation(Status status, Request request, Response response) {
         final JsonValue jsonResponse;
         Throwable throwable = status.getThrowable();
+        String message = RestletUtils.getMessage(throwable);
 
-        if (throwable != null && throwable.getMessage() != null) {
+        if (throwable != null && message != null) {
 
             //by checking resourceException explicitly, we can include the Details segment in the response
             if (throwable instanceof ResourceException) {
                 jsonResponse = ((ResourceException) throwable).toJsonValue();
             } else {
-                jsonResponse = ResourceException.getException(status.getCode(), throwable.getMessage()).toJsonValue();
+                jsonResponse = ResourceException.getException(status.getCode(), message).toJsonValue();
             }
 
         } else if (status.getDescription() != null) {

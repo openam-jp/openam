@@ -12,6 +12,7 @@
  * information: "Portions copyright [year] [name of copyright owner]".
  *
  * Copyright 2015-2016 ForgeRock AS.
+ * Portions copyright 2026 OSSTech Corporation
  */
 
 package org.forgerock.oauth2.restlet.resources;
@@ -24,6 +25,7 @@ import java.util.Map;
 
 import org.forgerock.oauth2.core.exceptions.OAuth2Exception;
 import org.forgerock.openam.rest.representations.JacksonRepresentationFactory;
+import org.forgerock.openam.rest.service.RestletUtils;
 import org.restlet.Request;
 import org.restlet.Response;
 import org.restlet.Restlet;
@@ -81,7 +83,7 @@ public class ResourceSetRegistrationExceptionFilter extends Filter {
         Throwable throwable = response.getStatus().getThrowable();
         Map<String, String> responseBody = new HashMap<String, String>();
         responseBody.put("error", error);
-        responseBody.put("error_description", throwable.getMessage());
+        responseBody.put("error_description", RestletUtils.getMessage(throwable));
         response.setEntity(jacksonRepresentationFactory.create(responseBody));
         response.setStatus(new Status(statusCode, response.getStatus().getThrowable()));
     }

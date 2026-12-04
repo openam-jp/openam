@@ -12,6 +12,7 @@
  * information: "Portions copyright [year] [name of copyright owner]".
  *
  * Copyright 2012-2016 ForgeRock AS.
+ * Portions copyright 2026 OSSTech Corporation
  */
 
 package org.forgerock.openam.oauth2;
@@ -266,6 +267,21 @@ public class OAuthProblemException extends ResourceException {
 
     public URI getRedirectUri() {
         return redirectTargetPattern;
+    }
+
+    /**
+     * Returns the reason phrase of the status given to the constructor, as Restlet 2.3 did.
+     * <p>
+     * Since Restlet 2.5, {@link ResourceException#getMessage()} returns the status code and description as well.
+     * The reason phrase of {@link #getStatus()} is not used, because it is replaced by the description once
+     * {@link #description(String)} is called.
+     *
+     * @return The reason phrase of the status given to the constructor.
+     */
+    @Override
+    public String getMessage() {
+        Status status = super.getStatus();
+        return status == null ? null : status.getReasonPhrase();
     }
 
     /**

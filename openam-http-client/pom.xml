@@ -13,7 +13,7 @@ Header, with the fields enclosed by brackets [] replaced by your own identifying
 information: "Portions Copyrighted [year] [name of copyright owner]".
 
 Copyright 2014-2015 ForgeRock AS.
-Portions Copyrighted 2019-2022 OSSTech Corporation
+Portions Copyrighted 2019-2026 OSSTech Corporation
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
@@ -48,7 +48,7 @@ Portions Copyrighted 2019-2022 OSSTech Corporation
             <artifactId>chf-http-core</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.restlet.jee</groupId>
+            <groupId>org.restlet</groupId>
             <artifactId>org.restlet</artifactId>
         </dependency>
         <dependency>
@@ -56,16 +56,5 @@ Portions Copyrighted 2019-2022 OSSTech Corporation
             <artifactId>forgerock-util</artifactId>
         </dependency>
     </dependencies>
-
-    <repositories>
-        <repository>
-            <id>restlet-repository</id>
-            <name>Restlet Repository</name>
-            <url>https://maven.restlet.talend.com</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
 
 </project>
