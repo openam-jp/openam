@@ -12,6 +12,7 @@
  * information: "Portions copyright [year] [name of copyright owner]".
  *
  * Copyright 2014-2016 ForgeRock AS.
+ * Portions copyright 2026 OSSTech Corporation
  */
 
 package org.forgerock.openam.rest.service;
@@ -86,6 +87,26 @@ public class JSONRestStatusServiceTest extends GuiceTestCase {
         //Then
         assertTrue(representation.getText().contains("\"bing\":\"bong\""));
 
+    }
+
+    @Test
+    public void shouldReturnReasonPhraseIfRestletResourceException() throws IOException {
+
+        //Given
+        Request request = mock(Request.class);
+        Response response = mock(Response.class);
+        org.restlet.resource.ResourceException exception = new org.restlet.resource.ResourceException(
+                new Status(Status.CLIENT_ERROR_BAD_REQUEST.getCode(), "No policies found in XACML document", null,
+                        null));
+        Status status = new Status(exception.getStatus(), exception);
+
+        //When
+        Representation representation = restStatusService.toRepresentation(status, request, response);
+
+        //Then
+        String text = representation.getText();
+        assertTrue(text.contains("\"code\":400"), text);
+        assertTrue(text.contains("\"message\":\"No policies found in XACML document\""), text);
     }
 
     public static class TestGuiceModule extends AbstractModule {

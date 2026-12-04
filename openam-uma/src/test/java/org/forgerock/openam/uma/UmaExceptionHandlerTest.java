@@ -12,6 +12,7 @@
  * information: "Portions copyright [year] [name of copyright owner]".
  *
  * Copyright 2015-2016 ForgeRock AS.
+ * Portions copyright 2026 OSSTech Corporation
  */
 
 package org.forgerock.openam.uma;
@@ -133,5 +134,29 @@ public class UmaExceptionHandlerTest {
         verify(response).setStatus(statusCaptor.capture());
         assertThat(statusCaptor.getValue().getCode()).isEqualTo(444);
         assertThat(statusCaptor.getValue().getThrowable()).isEqualTo(exception);
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    public void shouldSetReasonPhraseAsDescriptionForRestletResourceException() throws IOException {
+
+        //Given
+        Response response = mock(Response.class);
+        org.restlet.resource.ResourceException exception = new org.restlet.resource.ResourceException(
+                new Status(512, "precondition_failed", "Require If-Match header to update Resource Set", null));
+        Status status = new Status(512, exception);
+
+        given(response.getStatus()).willReturn(status);
+
+        //When
+        exceptionFilter.handleException(response, exception);
+
+        //Then
+        ArgumentCaptor<JacksonRepresentation> exceptionResponseCaptor =
+                ArgumentCaptor.forClass(JacksonRepresentation.class);
+        verify(response).setEntity(exceptionResponseCaptor.capture());
+        Map<String, String> responseBody = (Map<String, String>) exceptionResponseCaptor.getValue().getObject();
+        assertThat(responseBody).containsOnly(entry("error", "server_error"),
+                entry("error_description", "precondition_failed"));
     }
 }

@@ -12,7 +12,7 @@
  * information: "Portions copyright [year] [name of copyright owner]".
  *
  * Copyright 2014-2016 ForgeRock AS.
- * Portions Copyrighted 2019 Open Source Solution Technology Corporation.
+ * Portions copyright 2019-2026 OSSTech Corporation
  */
 
 package org.forgerock.oauth2.restlet;
@@ -22,6 +22,7 @@ import org.forgerock.oauth2.core.OAuth2RequestFactory;
 import org.forgerock.oauth2.core.exceptions.OAuth2Exception;
 import org.forgerock.oauth2.core.exceptions.ServerException;
 import org.forgerock.openam.rest.representations.JacksonRepresentationFactory;
+import org.forgerock.openam.rest.service.RestletUtils;
 import org.forgerock.openam.services.baseurl.BaseURLProviderFactory;
 import org.restlet.Context;
 import org.restlet.Request;
@@ -85,7 +86,7 @@ public class ExceptionHandler {
             final OAuth2RestletException e = (OAuth2RestletException) throwable.getCause();
             handle(e, context, request, response);
         } else {
-            final ServerException serverException = new ServerException(throwable);
+            final ServerException serverException = new ServerException(RestletUtils.getMessage(throwable));
             final OAuth2RestletException exception = new OAuth2RestletException(serverException.getStatusCode(),
                     serverException.getError(), serverException.getMessage(), null);
             handle(exception, context, request, response);
@@ -167,7 +168,7 @@ public class ExceptionHandler {
             return new OAuth2RestletException(exception.getStatusCode(), exception.getError(), exception.getMessage(),
                     null);
         } else {
-            final ServerException serverException = new ServerException(throwable);
+            final ServerException serverException = new ServerException(RestletUtils.getMessage(throwable));
             final OAuth2RestletException oauthException =
                     new OAuth2RestletException(serverException.getStatusCode(), serverException.getError(),
                             serverException.getMessage(), null);

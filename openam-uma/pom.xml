@@ -107,15 +107,4 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-
-    <repositories>
-        <repository>
-            <id>restlet-repository</id>
-            <name>Restlet Repository</name>
-            <url>https://maven.restlet.talend.com</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
 </project>

@@ -23,7 +23,7 @@
   ~ your own identifying information:
   ~ "Portions Copyrighted [year] [name of copyright owner]"
   ~
-  ~ Portions Copyrighted 2019-2022 OSSTech Corporation
+  ~ Portions Copyrighted 2019-2026 OSSTech Corporation
   ~ Portions Copyrighted 2019 OGIS-RI Co., Ltd.
   -->
 
@@ -129,21 +129,21 @@
         </dependency>
 
         <dependency>
-            <groupId>org.restlet.jee</groupId>
+            <groupId>org.restlet</groupId>
             <artifactId>org.restlet.ext.json</artifactId>
         </dependency>
 
         <!-- Restlet -->
         <dependency>
-            <groupId>org.restlet.jee</groupId>
+            <groupId>org.restlet</groupId>
             <artifactId>org.restlet</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.restlet.jee</groupId>
+            <groupId>org.restlet</groupId>
             <artifactId>org.restlet.ext.jackson</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.restlet.jee</groupId>
+            <groupId>org.restlet</groupId>
             <artifactId>org.restlet.ext.freemarker</artifactId>
             <exclusions>
                 <exclusion>
@@ -154,7 +154,7 @@
             <!--scope>provided</scope-->
         </dependency>
         <dependency>
-            <groupId>org.restlet.jee</groupId>
+            <groupId>org.restlet</groupId>
             <artifactId>org.restlet.ext.servlet</artifactId>
         </dependency>
         <dependency>
@@ -214,16 +214,5 @@
           <artifactId>junit</artifactId>
         </dependency>
     </dependencies>
-
-    <repositories>
-        <repository>
-            <id>restlet-repository</id>
-            <name>Restlet Repository</name>
-            <url>https://maven.restlet.talend.com</url>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
 
 </project>

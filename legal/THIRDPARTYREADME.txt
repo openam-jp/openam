@@ -257,13 +257,13 @@ Copyright: Copyright ©2009-2011 FasterXML, LLC. All rights reserved unless othe
 Version: jackson-dataformat-csv-2.9.7.jar
 Copyright: Copyright ©2009-2011 FasterXML, LLC. All rights reserved unless otherwise indicated.
 
-Version: jackson-dataformat-smile-2.4.4.jar
+Version: jackson-dataformat-smile-2.10.4.jar
 Copyright: Copyright ©2009-2011 FasterXML, LLC. All rights reserved unless otherwise indicated.
 
 Version: jackson-dataformat-xml-2.9.7.jar
 Copyright: Copyright ©2009-2011 FasterXML, LLC. All rights reserved unless otherwise indicated.
 
-Version: jackson-dataformat-yaml-2.4.4.jar
+Version: jackson-dataformat-yaml-2.10.4.jar
 Copyright: Copyright ©2009-2011 FasterXML, LLC. All rights reserved unless otherwise indicated.
 
 Version: jackson-module-jaxb-annotations-2.9.7.jar
@@ -331,32 +331,32 @@ Version: org.apache.servicemix.bundles.javax-inject-1_2.jar
 Copyright: Copyright (C) 2009 The JSR-330 Expert Group
            Copyright 2005-2012 The Apache Software Foundation
 
-Version: org.restlet.ext.freemarker-2.3.4.jar
-Copyright: Copyright 2005-2012 Restlet S.A.S.
+Version: org.restlet.ext.freemarker-2.5.2.jar
+Copyright: Copyright 2005-2024 Qlik
 
-Version: org.restlet.ext.jackson-2.3.4.jar
-Copyright: Copyright 2005-2012 Restlet S.A.S.
+Version: org.restlet.ext.jackson-2.5.2.jar
+Copyright: Copyright 2005-2024 Qlik
 
-Version: org.restlet.ext.json-2.3.4.jar
-Copyright: Copyright 2005-2012 Restlet S.A.S.
+Version: org.restlet.ext.json-2.5.2.jar
+Copyright: Copyright 2005-2024 Qlik
 
-Version: org.restlet.ext.servlet-2.3.4.jar
-Copyright: Copyright 2005-2012 Restlet S.A.S.
+Version: org.restlet.ext.servlet-2.5.2.jar
+Copyright: Copyright 2005-2024 Qlik
 
-Version: org.restlet.ext.slf4j-2.3.4.jar
-Copyright: Copyright 2005-2012 Restlet S.A.S.
+Version: org.restlet.ext.slf4j-2.5.2.jar
+Copyright: Copyright 2005-2024 Qlik
 
-Version: org.restlet.ext.xml-2.3.4.jar
-Copyright: Copyright 2005-2012 Restlet S.A.S.
+Version: org.restlet.ext.xml-2.5.2.jar
+Copyright: Copyright 2005-2024 Qlik
 
-Version: org.restlet-2.3.4.jar
-Copyright: Copyright 2005-2012 Restlet S.A.S.
+Version: org.restlet-2.5.2.jar
+Copyright: Copyright 2005-2024 Qlik
 
 Version: serializer-2.7.1.jar
 Copyright: Copyright 2001, 2002,2004 The Apache Software Foundation.
 
-Version: snakeyaml-1.13.jar
-Copyright: Copyright (c) 2008-2013, http://www.snakeyaml.org
+Version: snakeyaml-1.26.jar
+Copyright: Copyright (c) 2008, http://www.snakeyaml.org
 
 Version: super-csv-2.4.0.jar
 Copyright: Copyright 2007 Kasper B. Graversen
@@ -406,9 +406,6 @@ Copyright: Copyright 2008 Members of the EGEE Collaboration.
 
 Version: validation-api-1.1.0.Final.jar
 Copyright: Copyright 2009-2012, Red Hat, Inc. and/or its affiliates, and individual contributors
-
-Version: woodstox-core-asl-4.3.0.jar
-Copyright (c) 2004 Tatu Saloranta, tatu.saloranta@iki.fi
 
 Version: woodstox-core-5.0.3.jar
 Copyright (c) 2004 Tatu Saloranta, tatu.saloranta@iki.fi
@@ -2248,9 +2245,6 @@ Affirmer understands and acknowledges that Creative Commons is not a party to th
 ***************************************************************************
 The JSON License
 ***************************************************************************
-
-Version: org.restlet.lib.org.json-2.0.jar
-Copyright: Copyright (c) 2002 JSON.org
 
 Version: json-20090211.jar
 Copyright: Copyright (c) 2002 JSON.org
